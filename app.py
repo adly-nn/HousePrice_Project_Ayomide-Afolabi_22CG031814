@@ -5,7 +5,7 @@ import pandas as pd
 
 # 1. Load the saved model
 try:
-    model = joblib.load('model/house_price_model.pkl')
+    model = joblib.load('house_price_model.pkl')
 except FileNotFoundError:
     st.error("Model file not found. Please run 'model_development.py' first.")
     st.stop()
@@ -72,4 +72,5 @@ if st.button("Predict Price", type="primary"):
     prediction = model.predict(input_data)[0]
 
     # Display result
+
     st.success(f"🏡 Estimated House Price: **${prediction:,.2f}**")
